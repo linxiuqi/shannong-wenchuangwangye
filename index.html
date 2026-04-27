@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>沃野文心·稷下新语 | 山西农业大学农耕文化数字文创平台</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #2f7d32;
+  --deep-green: #1f5d25;
+  --light-green: #eaf6ea;
+  --earth: #b9783f;
+  --wheat: #f3c76b;
+  --bg: #f8f5ef;
+  --card: #ffffff;
+  --text: #243024;
+  --muted: #6e766e;
+  --red: #c0483d;
+  --shadow: 0 10px 30px rgba(33, 60, 32, 0.13);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(243,199,107,.18), transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(47,125,50,.12), transparent 30%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(47,125,50,0.12);
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--deep-green);
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--green), var(--wheat));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  color: #334233;
+}
+
+.nav-links a {
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.nav-links a:hover {
+  background: var(--light-green);
+  color: var(--green);
+}
+
+.cart-pill {
+  background: var(--green);
+  color: #fff !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+}
+
+section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 20px;
+}
+
+.hero {
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(47,125,50,.1);
+  color: var(--green);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.15;
+  color: #1c3b1f;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero-sub {
+  font-size: 20px;
+  color: #586458;
+  margin-bottom: 24px;
+}
+
+.hero-desc {
+  color: #5e6b5e;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 8px 22px rgba(47,125,50,.25);
+}
+
+.btn-primary:hover {
+  background: var(--deep-green);
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  background: white;
+  color: var(--green);
+  border: 1px solid rgba(47,125,50,.2);
+}
+
+.btn-light:hover {
+  background: var(--light-green);
+  transform: translateY(-2px);
+}
+
+.hero-card {
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(47,125,50,.13);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: -40px -40px auto auto;
+  width: 160px;
+  height: 160px;
+  background: rgba(243,199,107,.3);
+  border-radius: 50%;
+}
+
+.hero-illustration {
+  min-height: 420px;
+  background:
+    linear-gradient(160deg, rgba(47,125,50,.12), rgba(243,199,107,.18)),
+    #fff;
+  border-radius: 22px;
+  padding: 22px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+}
+
+.mini-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--deep-green);
+  font-weight: 800;
+}
+
+/* 暮小犁首页形象区域 */
+.muxiaoli-hero {
+  position: relative;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(243,199,107,.28), transparent 32%),
+    linear-gradient(160deg, rgba(255,247,228,.95), rgba(234,246,234,.95));
+  border: 1px solid rgba(185,120,63,.18);
+  overflow: hidden;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.muxiaoli-hero::before {
+  content: "暮小犁";
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-size: 52px;
+  font-weight: 900;
+  color: rgba(185,120,63,.08);
+  letter-spacing: 4px;
+}
+
+.muxiaoli-img-wrap {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.muxiaoli-img {
+  width: min(260px, 100%);
+  max-height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(90, 56, 25, .22));
+  animation: muxiaoliFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes muxiaoliFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.muxiaoli-info {
+  position: relative;
+  z-index: 1;
+}
+
+.muxiaoli-info .ip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(47,125,50,.1);
+  color: var(--green);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.muxiaoli-info h3 {
+  color: var(--deep-green);
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.muxiaoli-info p {
+  color: #5b665b;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.ip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ip-tag {
+  background: #fff7e4;
+  color: #8b5d1d;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid rgba(47,125,50,.1);
+  box-shadow: 0 8px 24px rgba(35,50,35,.06);
+}
+
+.feature-card .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.feature-card h3 {
+  color: var(--deep-green);
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.section-title .label {
+  color: var(--green);
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  color: #203b20;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.map-card, .info-card, .shop-card, .cart-panel, .about-card {
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(47,125,50,.12);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.map-card {
+  padding: 18px;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.small-btn {
+  border: 1px solid rgba(47,125,50,.18);
+  background: white;
+  color: var(--green);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.small-btn:hover,
+.small-btn.active {
+  background: var(--green);
+  color: white;
+}
+
+.shanxi-svg {
+  width: 100%;
+  height: 620px;
+  display: block;
+  background:
+    linear-gradient(180deg, rgba(231,246,231,.75), rgba(255,250,238,.75));
+  border-radius: 20px;
+  border: 1px dashed rgba(47,125,50,.18);
+}
+
+.sx-outline {
+  fill: #e8d8b8;
+  stroke: #956834;
+  stroke-width: 3;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.08));
+}
+
+.sx-inner {
+  fill: none;
+  stroke: rgba(149,104,52,.18);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+.map-point {
+  cursor: pointer;
+}
+
+.point-dot {
+  fill: var(--green);
+  stroke: white;
+  stroke-width: 3;
+  transition: .2s;
+}
+
+.map-point:hover .point-dot,
+.map-point.active .point-dot {
+  fill: var(--red);
+  r: 9;
+}
+
+.point-label {
+  font-size: 13px;
+  fill: #263226;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(255,255,255,.9);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.relation-line {
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  fill: none;
+  opacity: .85;
+  animation: dash 1.2s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.info-card {
+  padding: 24px;
+  min-height: 620px;
+}
+
+.place-type {
+  display: inline-block;
+  background: var(--light-green);
+  color: var(--green);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.info-card h3 {
+  font-size: 26px;
+  color: var(--deep-green);
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  color: #5b665b;
+  margin-bottom: 12px;
+}
+
+.related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.tag {
+  background: #fff7e4;
+  color: #8b5d1d;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.route-box {
+  margin-top: 18px;
+  background: #faf8f1;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(185,120,63,.18);
+}
+
+.route-box h4 {
+  color: #7d4f18;
+  margin-bottom: 8px;
+}
+
+.route-step {
+  padding: 7px 0;
+  color: #566256;
+  border-bottom: 1px dashed rgba(0,0,0,.08);
+}
+
+.route-step:last-child {
+  border-bottom: none;
+}
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 24px;
+}
+
+.product-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(47,125,50,.1);
+  box-shadow: 0 8px 24px rgba(35,50,35,.06);
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.product-img {
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 56px;
+  background: linear-gradient(135deg, rgba(47,125,50,.13), rgba(243,199,107,.25));
+}
+
+.product-img img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.product-body {
+  padding: 16px;
+}
+
+.product-body h3 {
+  color: var(--deep-green);
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 48px;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: var(--red);
+  font-weight: 900;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.product-actions .btn {
+  flex: 1;
+  justify-content: center;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.cart-panel {
+  padding: 20px;
+  position: sticky;
+  top: 82px;
+  max-height: 680px;
+  overflow: auto;
+}
+
+.cart-panel h3 {
+  color: var(--deep-green);
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  border-bottom: 1px dashed rgba(0,0,0,.12);
+  padding: 12px 0;
+}
+
+.cart-item-title {
+  font-weight: 800;
+  color: #293629;
+  margin-bottom: 6px;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(47,125,50,.25);
+  background: white;
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.cart-total {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--light-green);
+  border-radius: 14px;
+  font-weight: 900;
+  color: var(--deep-green);
+  display: flex;
+  justify-content: space-between;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 18px 0;
+}
+
+.interaction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.interaction-card {
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(35,50,35,.06);
+  border: 1px solid rgba(47,125,50,.1);
+}
+
+.interaction-card .big {
+  font-size: 42px;
+  margin-bottom: 10px;
+  min-height: 60px;
+}
+
+.interaction-card .big img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.interaction-card h3 {
+  color: var(--deep-green);
+  margin-bottom: 8px;
+}
+
+.interaction-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.about-card {
+  padding: 22px;
+}
+
+.about-card h3 {
+  color: var(--deep-green);
+  margin-bottom: 8px;
+}
+
+.about-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer {
+  text-align: center;
+  padding: 34px 20px;
+  color: #6e766e;
+  border-top: 1px solid rgba(47,125,50,.12);
+}
+
+/* 暮小犁悬浮按钮 */
+.chat-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid rgba(47,125,50,.18);
+  background: #fff7e4;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(47,125,50,.32);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.chat-toggle img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 10px rgba(80, 50, 20, .22));
+}
+
+.chat-toggle::after {
+  content: "问我";
+  position: absolute;
+  right: 2px;
+  top: -10px;
+  background: var(--red);
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 2px solid white;
+}
+
+.chat-box {
+  position: fixed;
+  right: 22px;
+  bottom: 108px;
+  z-index: 90;
+  width: 360px;
+  height: 520px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.18);
+  overflow: hidden;
+  display: none;
+  border: 1px solid rgba(47,125,50,.12);
+}
+
+.chat-box.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-head {
+  background: linear-gradient(135deg, var(--green), #73a942);
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff7e4;
+  object-fit: contain;
+  border: 2px solid rgba(255,255,255,.85);
+  box-shadow: 0 6px 12px rgba(0,0,0,.12);
+}
+
+.chat-head strong {
+  display: block;
+}
+
+.chat-head span {
+  font-size: 12px;
+  opacity: .9;
+}
+
+.chat-close {
+  background: rgba(255,255,255,.2);
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #fbfaf5;
+}
+
+.msg {
+  margin-bottom: 12px;
+  max-width: 86%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.bot {
+  background: white;
+  color: #344034;
+  border: 1px solid rgba(47,125,50,.12);
+  border-bottom-left-radius: 4px;
+}
+
+.user {
+  margin-left: auto;
+  background: var(--green);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-welcome-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.chat-welcome-card img {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff7e4;
+  border: 1px solid rgba(47,125,50,.12);
+}
+
+.quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+  background: #fbfaf5;
+}
+
+.quick-questions button {
+  border: 1px solid rgba(47,125,50,.18);
+  background: white;
+  color: var(--green);
+  padding: 6px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(47,125,50,.12);
+  background: white;
+}
+
+.chat-input input {
+  flex: 1;
+  border: 1px solid rgba(47,125,50,.22);
+  border-radius: 999px;
+  padding: 10px 14px;
+  outline: none;
+}
+
+.chat-input button {
+  border: none;
+  background: var(--green);
+  color: white;
+  padding: 0 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-mask.open {
+  display: flex;
+}
+
+.modal {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.modal-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-head h3 {
+  color: var(--deep-green);
+}
+
+.modal-close {
+  border: none;
+  background: #f2f2f2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 22px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+}
+
+.detail-img {
+  height: 220px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(47,125,50,.13), rgba(243,199,107,.25));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 82px;
+}
+
+.detail-img img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(47,125,50,.22);
+  border-radius: 12px;
+  margin: 8px 0 14px;
+}
+
+.detail-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(0,0,0,.12);
+}
+
+.detail-section h4 {
+  color: var(--deep-green);
+  margin-bottom: 6px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  background: rgba(31,93,37,.94);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 999px;
+  z-index: 150;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .map-layout,
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid,
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cart-panel {
+    position: static;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 40px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .feature-grid,
+  .products,
+  .interaction-grid,
+  .about-grid,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .muxiaoli-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .muxiaoli-img-wrap {
+    min-height: 220px;
+  }
+
+  .muxiaoli-img {
+    max-height: 230px;
+  }
+
+  .ip-tags {
+    justify-content: center;
+  }
+
+  .chat-box {
+    width: calc(100vw - 28px);
+    right: 14px;
+    height: 520px;
+  }
+
+  .chat-toggle {
+    width: 68px;
+    height: 68px;
+  }
+
+  .chat-toggle img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .shanxi-svg {
+    height: 520px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <nav class="nav">
+    <a href="#home" class="brand">
+      <div class="brand-icon">🌾</div>
+      <div>
+        <div>沃野文心·稷下新语</div>
+        <small>山农数字文创平台</small>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#home">首页</a>
+      <a href="#map">数字地图</a>
+      <a href="#shop">文创商城</a>
+      <a href="#interaction">互动文创</a>
+      <a href="#about">项目介绍</a>
+      <a href="javascript:void(0)" onclick="openChat()">暮小犁</a>
+      <a href="#shop" class="cart-pill">购物车 <span id="cartCountTop">0</span></a>
+    </div>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div>
+    <div class="hero-tag">🌱 山西农业大学 · 农耕文化 · 青年文创</div>
+    <h1>沃野文心<br><span>稷下新语</span></h1>
+
+    <div class="hero-sub">山西农业大学农耕文化基因年轻态文创产品体系</div>
+
+    <p class="hero-desc">
+      本平台以山西农业大学为文化原点，融合山西农耕文明、历史文化、非遗元素与现代数字技术，
+      构建“数字地图 + 文创商城 + 暮小犁AI助手 + NFC/二维码互动文创”的综合展示系统。
+    </p>
+
+    <div class="hero-actions">
+      <a href="#map" class="btn btn-primary">进入数字地图</a>
+      <a href="#shop" class="btn btn-light">浏览文创商城</a>
+      <button class="btn btn-light" onclick="openChat()">和暮小犁对话</button>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">🗺️</div>
+        <h3>山西示意地图</h3>
+        <p>点击点位，查看农业和历史文化故事。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🛍️</div>
+        <h3>文创商城</h3>
+        <p>展示产品图片、价格、详情与设计理念。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤖</div>
+        <h3>暮小犁AI助手</h3>
+        <p>土宝宝导览员，负责介绍、推荐和互动。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📱</div>
+        <h3>互动文创</h3>
+        <p>NFC/二维码连接实体产品与数字内容。</p>
+      </div>
+    </div>
+  </div>
+
+    <div class="hero-card">
+    <div class="hero-illustration">
+      <div class="mini-title">
+        <span>暮小犁 IP 形象</span>
+        <span>AI Guide</span>
+      </div>
+
+      <div class="muxiaoli-hero">
+        <div class="muxiaoli-img-wrap">
+          <img class="muxiaoli-img" data-muxiaoli alt="暮小犁形象">
+        </div>
+
+        <div class="muxiaoli-info">
+          <div class="ip-label">🌱 土宝宝 · 农耕文化导览员</div>
+          <h3>你好呀，我是暮小犁</h3>
+          <p>
+            我从土地里钻出来，头顶小嫩芽，带着泥土的温度和麦田的阳光。
+            我会陪你逛数字地图、讲山西农耕故事，也会推荐山农文创产品。
+          </p>
+          <div class="ip-tags">
+            <span class="ip-tag">憨萌</span>
+            <span class="ip-tag">勤劳</span>
+            <span class="ip-tag">积极阳光</span>
+            <span class="ip-tag">善良勇敢</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-title">
+        <span>地图 / 商城 / AI / NFC</span>
+        <span>🌾</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="section-title">
+    <div class="label">DIGITAL MAP</div>
+    <h2>山西农业与历史文化数字地图</h2>
+    <p>以山西农业大学为中心，展示山西境内农业文化、历史文化与非遗资源。</p>
+  </div>
+
+  <div class="map-layout">
+    <div class="map-card">
+      <div class="map-toolbar" id="mapToolbar">
+        <button class="small-btn active" onclick="resetMap(this)">全部点位</button>
+        <button class="small-btn" onclick="filterPoints('农业文化', this)">农业文化</button>
+        <button class="small-btn" onclick="filterPoints('历史文化', this)">历史文化</button>
+        <button class="small-btn" onclick="filterPoints('非遗民俗', this)">非遗民俗</button>
+        <button class="small-btn" onclick="showRoute('farming', this)">农耕路线</button>
+        <button class="small-btn" onclick="showRoute('history', this)">历史路线</button>
+        <button class="small-btn" onclick="showRoute('jinzhong', this)">晋中研学</button>
+      </div>
+
+      <svg id="shanxiMap" class="shanxi-svg" viewBox="0 0 430 650" aria-label="山西示意地图">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#c0483d"></path>
+          </marker>
+        </defs>
+        <polygon class="sx-outline" points="
+          220,25 260,60 285,105 330,150 318,205 348,260 320,318 
+          350,380 320,435 300,500 250,575 205,625 155,590 145,535 
+          108,500 125,430 90,382 118,315 100,250 130,195 135,130 165,75
+        "/>
+        <path class="sx-inner" d="M150 120 C210 150, 250 165, 315 150"></path>
+        <path class="sx-inner" d="M120 260 C195 280, 250 285, 325 260"></path>
+        <path class="sx-inner" d="M110 390 C180 420, 245 430, 330 390"></path>
+        <path class="sx-inner" d="M150 535 C200 520, 245 515, 300 500"></path>
+        <g id="lineLayer"></g>
+        <g id="pointLayer"></g>
+        <text x="28" y="48" fill="#1f5d25" font-size="18" font-weight="800">山西示意地图</text>
+        <text x="28" y="73" fill="#6e766e" font-size="12">点击点位查看故事，自动关联相关地点</text>
+      </svg>
+    </div>
+
+    <div class="info-card" id="placeInfo">
+      <span class="place-type">平台导览</span>
+      <h3>欢迎进入山西农耕文化数字地图</h3>
+      <p>
+        本地图为项目展示版，采用山西省示意轮廓，标注山西农业大学、黄河农耕文明博物馆、
+        平遥古城、晋祠、云冈石窟、五台山、乔家大院、运城盐湖等文化点位。
+      </p>
+      <p>
+        点击地图上的点位，可以查看地点故事、文化内涵与关联地点。
+        点击上方路线按钮，可查看农业或历史类旅游路线推荐。
+      </p>
+
+      <div class="route-box">
+        <h4>推荐操作</h4>
+        <div class="route-step">1. 点击“山西农业大学”查看项目文化原点。</div>
+        <div class="route-step">2. 点击“农耕路线”查看农业文化推荐路线。</div>
+        <div class="route-step">3. 点击“历史路线”查看山西历史文化路线。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-title">
+    <div class="label">CREATIVE STORE</div>
+    <h2>山农文创商城</h2>
+    <p>内置产品图片、名称、价格、详情说明、款式选择和购物车功能。</p>
+  </div>
+
+  <div class="shop-layout">
+    <div>
+      <div class="product-toolbar">
+        <button class="small-btn active" onclick="renderProducts('全部')">全部</button>
+        <button class="small-btn" onclick="renderProducts('实用文创')">实用文创</button>
+        <button class="small-btn" onclick="renderProducts('服饰文创')">服饰文创</button>
+        <button class="small-btn" onclick="renderProducts('纪念文创')">纪念文创</button>
+        <button class="small-btn" onclick="renderProducts('科技互动')">科技互动</button>
+        <button class="small-btn" onclick="renderProducts('非遗联名')">非遗联名</button>
+      </div>
+
+      <div class="products" id="productList"></div>
+    </div>
+
+    <aside class="cart-panel">
+      <h3>🛒 我的购物车</h3>
+      <div id="cartList"></div>
+
+      <div class="cart-total">
+        <span>合计</span>
+        <span id="cartTotal">￥0</span>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;" onclick="checkoutDemo()">模拟结算</button>
+      <button class="btn btn-light" style="width:100%;justify-content:center;margin-top:10px;" onclick="clearCart()">清空购物车</button>
+    </aside>
+  </div>
+</section>
+
+<section id="interaction">
+  <div class="section-title">
+    <div class="label">NFC / QR INTERACTION</div>
+    <h2>实体文创互动设计</h2>
+    <p>实体文创产品可通过NFC卡片或二维码连接到网页中的文化内容。</p>
+  </div>
+
+  <div class="interaction-grid">
+    <div class="interaction-card">
+      <div class="big">🏅</div>
+      <h3>NFC麦穗校徽徽章</h3>
+      <p>用户触碰徽章后，可进入徽章设计故事页面，了解校徽、麦穗与山农精神。</p>
+      <button class="btn btn-primary" onclick="openInteraction('badge')">查看互动页面</button>
+    </div>
+
+    <div class="interaction-card">
+      <div class="big">✉️</div>
+      <h3>二维码农耕路线明信片</h3>
+      <p>扫码进入“山西农耕文化探索路线”，实现实体明信片与数字地图联动。</p>
+      <button class="btn btn-primary" onclick="openInteraction('postcard')">查看互动页面</button>
+    </div>
+
+    <div class="interaction-card">
+      <div class="big">
+        <img data-muxiaoli alt="暮小犁">
+      </div>
+      <h3>暮小犁 AI导览纪念卡</h3>
+      <p>扫码直达“暮小犁”AI助手，由土宝宝介绍文创产品、山西农业历史文化和数字地图路线。</p>
+      <button class="btn btn-primary" onclick="openChat()">打开暮小犁</button>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <div class="label">ABOUT PROJECT</div>
+    <h2>项目介绍</h2>
+    <p>“文化内容数字化展示 + 文创产品开发销售 + AI智能导览服务 + 实体文创互动体验”。</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>项目定位</h3>
+      <p>以山西农业大学农耕文化基因为核心，打造年轻态、互动化、品牌化文创体系。</p>
+    </div>
+
+    <div class="about-card">
+      <h3>文化元素</h3>
+      <p>融合校训、校徽、实验田、黄河农耕文明、晋商文化、非遗民俗等内容。</p>
+    </div>
+
+    <div class="about-card">
+      <h3>技术路径</h3>
+      <p>采用网页前端、SVG示意地图、规则库AI、购物车和二维码/NFC跳转设计。</p>
+    </div>
+
+    <div class="about-card">
+      <h3>发展愿景</h3>
+      <p>形成校园文创品牌，服务校园文化传播、地方文旅融合和农业科普教育。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 沃野文心·稷下新语 | 山西农业大学农耕文化数字文创平台展示版</p>
+</footer>
+
+<button class="chat-toggle" onclick="openChat()" aria-label="打开暮小犁AI助手">
+  <img data-muxiaoli alt="暮小犁">
+</button>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-head">
+    <div class="chat-title-wrap">
+      <img class="chat-avatar" data-muxiaoli alt="暮小犁头像">
+      <div>
+        <strong>暮小犁 AI助手</strong>
+        <span>山西农业与历史文化导览员</span>
+      </div>
+    </div>
+    <button class="chat-close" onclick="closeChat()">×</button>
+  </div>
+
+  <div class="quick-questions">
+    <button onclick="askQuick('你是谁？')">你是谁？</button>
+    <button onclick="askQuick('数字地图怎么用？')">地图怎么用？</button>
+    <button onclick="askQuick('推荐一个文创产品')">推荐产品</button>
+    <button onclick="askQuick('购物车怎么用？')">购物车</button>
+    <button onclick="askQuick('介绍山西农业大学')">山农介绍</button>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">
+      <div class="chat-welcome-card">
+        <img data-muxiaoli alt="暮小犁">
+        <div>
+          你好呀，我是暮小犁🌾。我从土地里钻出来，头顶一颗小嫩芽。
+          我可以为你介绍山西农业文化、山农文创产品，也能引导你使用数字地图和商城功能。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input id="chatInput" placeholder="请输入你的问题..." onkeydown="if(event.key==='Enter') sendChat()" />
+    <button onclick="sendChat()">发送</button>
+  </div>
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">详情</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已加入购物车</div>
+
+<script>
+const muxiaoliImg = "https://cdn.jsdelivr.net/gh/linxiuqi/muxiaolikoutu@main/db6c35ff-e2a2-454c-8f1b-c09c14d75593%20%281%29.png";
+
+const places = [
+  {
+    id: "sxnau",
+    name: "山西农业大学",
+    type: "农业文化",
+    x: 245,
+    y: 345,
+    desc: "山西农业大学是本项目的文化原点，承载农业教育、科研创新与农耕文化传播功能。",
+    story: "项目以山西农业大学校训、校徽、实验田、校园建筑和农耕文化活动为核心，将校园精神转化为文创设计语言，并向山西全域农业文化与历史文化延展。",
+    related: ["museum", "taigu", "pingyao", "jinci", "qiaojia"]
+  },
+  {
+    id: "museum",
+    name: "黄河农耕文明博物馆",
+    type: "农业文化",
+    x: 260,
+    y: 360,
+    desc: "展示黄河流域农耕文明发展脉络，是理解农业文化的重要窗口。",
+    story: "从传统农具、作物栽培到现代农业科技，农耕文明的演变体现了人与土地、技术与生活之间的长期互动。",
+    related: ["sxnau", "taigu", "xinzhou", "yuncheng"]
+  },
+  {
+    id: "taigu",
+    name: "太谷区",
+    type: "农业文化",
+    x: 230,
+    y: 365,
+    desc: "太谷兼具农业基础、晋商文化和高校资源，是校园文化与地方文化融合的重要区域。",
+    story: "太谷地区既有深厚的晋中文化底蕴，也有农业教育与农业科研资源，适合作为研学路线和文创产品故事的重要节点。",
+    related: ["sxnau", "qiaojia", "pingyao", "museum"]
+  },
+  {
+    id: "pingyao",
+    name: "平遥古城",
+    type: "历史文化",
+    x: 210,
+    y: 402,
+    desc: "世界文化遗产，晋商文化和古城文化的重要代表。",
+    story: "平遥古城保存了完整的古城格局和晋商商业文明遗存，可为文创包装、纹样、字体和礼盒设计提供灵感。",
+    related: ["taigu", "qiaojia", "jinci", "sxnau"]
+  },
+  {
+    id: "jinci",
+    name: "晋祠",
+    type: "历史文化",
+    x: 225,
+    y: 292,
+    desc: "山西古建、水文化和历史文化的重要代表。",
+    story: "晋祠建筑、雕塑和古树构成独特文化景观，可转化为古建纹样、书签、明信片和路线导览内容。",
+    related: ["sxnau", "pingyao", "qiaojia", "wutai"]
+  },
+  {
+    id: "qiaojia",
+    name: "乔家大院",
+    type: "历史文化",
+    x: 225,
+    y: 382,
+    desc: "晋商院落文化代表，具有鲜明的建筑和家族文化特征。",
+    story: "乔家大院的院落结构、砖雕木雕和晋商文化可与山农校园文创结合，形成“晋中文化研学路线”。",
+    related: ["taigu", "pingyao", "jinci", "sxnau"]
+  },
+  {
+    id: "yungang",
+    name: "云冈石窟",
+    type: "历史文化",
+    x: 205,
+    y: 85,
+    desc: "世界文化遗产，是山西历史文化的重要名片。",
+    story: "云冈石窟具有极高的艺术和历史价值，其线条、造像和装饰纹样可为高端文创产品提供视觉灵感。",
+    related: ["wutai", "jinci", "pingyao"]
+  },
+  {
+    id: "wutai",
+    name: "五台山",
+    type: "历史文化",
+    x: 310,
+    y: 155,
+    desc: "佛教文化名山，也是山西重要历史文化地标。",
+    story: "五台山代表山西山岳文化和宗教文化，可与历史路线、文化明信片、旅行手账等产品结合。",
+    related: ["yungang", "jinci", "xinzhou"]
+  },
+  {
+    id: "xinzhou",
+    name: "忻州杂粮产区",
+    type: "农业文化",
+    x: 270,
+    y: 220,
+    desc: "山西小杂粮特色产区，体现地方农业特色和作物文化。",
+    story: "谷子、荞麦、莜麦等杂粮作物是山西农耕文化的重要组成部分，可转化为种子书签、杂粮主题贴纸和农业科普卡。",
+    related: ["museum", "wutai", "sxnau"]
+  },
+  {
+    id: "yuncheng",
+    name: "运城盐湖",
+    type: "农业文化",
+    x: 180,
+    y: 555,
+    desc: "兼具生态、盐文化和农业环境研究价值的区域。",
+    story: "盐湖生态、盐碱地改良和农业环境保护可与资源环境学院专业特色结合，形成生态农业类文创内容。",
+    related: ["museum", "hukou", "sxnau"]
+  },
+  {
+    id: "hukou",
+    name: "壶口瀑布",
+    type: "历史文化",
+    x: 112,
+    y: 470,
+    desc: "黄河文化的重要象征，体现山西黄河文明的壮阔气质。",
+    story: "黄河是中华农耕文明的重要母亲河，壶口瀑布的视觉冲击力可转化为海报、明信片和数字地图路线封面。",
+    related: ["yuncheng", "pingyao", "museum"]
+  },
+  {
+    id: "lihouhu",
+    name: "黎侯虎非遗",
+    type: "非遗民俗",
+    x: 295,
+    y: 440,
+    desc: "山西民俗文化符号，可与校园IP结合开发年轻化文创。",
+    story: "黎侯虎造型鲜明，寓意平安吉祥，可与山农IP形象结合，开发手机壳、钥匙扣、贴纸、帆布包等产品。",
+    related: ["sxnau", "taigu", "pingyao"]
+  }
+];
+
+const routes = {
+  farming: {
+    name: "山西农耕文化探索路线",
+    theme: "农耕文明、农业科技、特色作物",
+    ids: ["sxnau", "museum", "taigu", "xinzhou", "yuncheng"]
+  },
+  history: {
+    name: "山西历史文化经典路线",
+    theme: "历史遗产、古建筑、晋商文化",
+    ids: ["jinci", "pingyao", "qiaojia", "wutai", "yungang"]
+  },
+  jinzhong: {
+    name: "晋中文化研学路线",
+    theme: "校园文化、晋商文化、研学旅游",
+    ids: ["sxnau", "taigu", "qiaojia", "pingyao", "jinci"]
+  }
+};
+
+const products = [
+  {
+    id: "bag",
+    name: "麦穗校训帆布包",
+    category: "实用文创",
+    price: 39,
+    icon: "👜",
+    tags: ["环保材料", "校园通勤", "农耕元素"],
+    desc: "以校训与麦穗纹样为核心设计，适合日常学习和校园通勤。",
+    idea: "将山西农业大学校训与麦穗、实验田线条结合，表达山农学子扎根土地、面向未来的精神。",
+    feature: "环保帆布材质，容量适中，图案采用手绘风格，可搭配二维码进入文化故事页面。",
+    meaning: "麦穗象征丰收与希望，校训象征山农精神，产品将校园记忆与农耕文化结合。",
+    styles: ["原色帆布款", "墨绿色款", "米白麦穗款"]
+  },
+  {
+    id: "tshirt",
+    name: "耕读山农主题T恤",
+    category: "服饰文创",
+    price: 59,
+    icon: "👕",
+    tags: ["校训", "青年风格", "服饰"],
+    desc: "融合校训字体、麦穗和校园建筑轮廓，打造年轻化校园服饰。",
+    idea: "以“耕读传家，知行合一”为主题，将校训书法字体与现代插画结合。",
+    feature: "纯棉面料，适合校园活动、社团团建、毕业纪念等场景。",
+    meaning: "体现农业高校学子脚踏实地、服务三农的价值追求。",
+    styles: ["白色款", "墨绿款", "浅黄款"]
+  },
+  {
+    id: "badge",
+    name: "NFC麦穗校徽徽章",
+    category: "科技互动",
+    price: 29,
+    icon: "🏅",
+    tags: ["NFC", "校徽", "互动"],
+    desc: "内置NFC互动入口，触碰即可进入产品故事与AI导览页面。",
+    idea: "以校徽为中心，融入麦穗、土壤纹理和数字芯片概念，连接实体文创和数字平台。",
+    feature: "可作为书包、衣物、证件套装饰；NFC触碰后打开对应网页内容。",
+    meaning: "象征传统农耕文化与现代数字技术的融合。",
+    styles: ["金属圆形款", "麦穗异形款", "限量编号款"]
+  },
+  {
+    id: "notebook",
+    name: "农耕地图笔记本",
+    category: "实用文创",
+    price: 25,
+    icon: "📓",
+    tags: ["学习用品", "地图", "再生纸"],
+    desc: "内页加入山西农业与历史文化点位，兼具记录和科普功能。",
+    idea: "将数字地图中的文化点位转化为纸本文创，让用户在书写中了解山西农耕文化。",
+    feature: "再生纸内页，附有路线打卡页、节气农事页、校园故事页。",
+    meaning: "让文具成为文化传播载体，兼具实用性与教育意义。",
+    styles: ["A5绿色款", "A5米色款", "手账打卡款"]
+  },
+  {
+    id: "postcard",
+    name: "山西农耕路线明信片",
+    category: "纪念文创",
+    price: 18,
+    icon: "✉️",
+    tags: ["二维码", "路线", "纪念"],
+    desc: "扫码即可进入山西农耕文化探索路线，适合作为校园纪念品。",
+    idea: "以山西农业大学为起点，将农耕文化点位串联成可阅读、可分享的路线。",
+    feature: "每套含多张主题明信片，背面设置二维码，扫码进入对应路线页面。",
+    meaning: "把旅行路线、文化故事和实体纪念品连接起来。",
+    styles: ["农耕路线套装", "历史路线套装", "校园路线套装"]
+  },
+  {
+    id: "bookmark",
+    name: "种子标本书签",
+    category: "纪念文创",
+    price: 16,
+    icon: "🌱",
+    tags: ["种子", "科普", "书签"],
+    desc: "以山西特色作物为灵感，展示谷子、高粱、荞麦等种子元素。",
+    idea: "将农业专业特色与日常阅读场景结合，把种子作为知识与希望的象征。",
+    feature: "透明封装或插画印刷形式，搭配作物科普文字。",
+    meaning: "一枚书签也是一份农业科普卡片。",
+    styles: ["谷子款", "高粱款", "荞麦款"]
+  },
+  {
+    id: "lihou",
+    name: "黎侯虎联名钥匙扣",
+    category: "非遗联名",
+    price: 22,
+    icon: "🐯",
+    tags: ["非遗", "民俗", "IP"],
+    desc: "以黎侯虎为灵感，结合山农IP形象，打造活泼年轻的非遗文创。",
+    idea: "将山西民俗符号黎侯虎与校园文化结合，让传统非遗以更亲近青年的形式出现。",
+    feature: "造型可爱，适合作为书包挂件、钥匙扣、伴手礼。",
+    meaning: "传递平安吉祥的民俗寓意，也展现山西非遗文化魅力。",
+    styles: ["橙虎款", "绿虎款", "校园IP款"]
+  },
+  {
+    id: "muxiaoli-card",
+    name: "暮小犁AI导览纪念卡",
+    category: "科技互动",
+    price: 32,
+    icon: "image",
+    tags: ["AI导览", "IP形象", "二维码"],
+    desc: "扫码即可打开暮小犁AI助手，获取地图导览、产品推荐和文化故事。",
+    idea: "以暮小犁土宝宝形象为核心，将农耕IP与数字AI导览结合。",
+    feature: "卡面印制暮小犁形象，背面带二维码，可进入AI助手和产品故事页。",
+    meaning: "让暮小犁成为连接校园文化、地方文化和用户互动体验的入口。",
+    styles: ["标准卡", "闪膜卡", "套装收藏卡"]
+  }
+];
+
+let cart = {};
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function setActiveButton(containerSelector, btn) {
+  document.querySelectorAll(containerSelector + " .small-btn").forEach(item => {
+    item.classList.remove("active");
+  });
+  if (btn) btn.classList.add("active");
+}
+
+function showToast(text) {
+  const toast = $("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1600);
+}
+
+function initMap() {
+  const pointLayer = $("pointLayer");
+  pointLayer.innerHTML = "";
+
+  places.forEach(p => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "map-point");
+    g.setAttribute("data-id", p.id);
+    g.onclick = () => selectPlace(p.id);
+
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("class", "point-dot");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 7);
+
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.setAttribute("class", "point-label");
+    text.setAttribute("x", p.x + 10);
+    text.setAttribute("y", p.y + 4);
+    text.textContent = p.name;
+
+    g.appendChild(circle);
+    g.appendChild(text);
+    pointLayer.appendChild(g);
+  });
+}
+
+function clearLines() {
+  $("lineLayer").innerHTML = "";
+  document.querySelectorAll(".map-point").forEach(el => {
+    el.classList.remove("active");
+    el.style.display = "";
+  });
+}
+
+function drawLine(from, to, arrow = false) {
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  line.setAttribute("class", "relation-line");
+  line.setAttribute("x1", from.x);
+  line.setAttribute("y1", from.y);
+  line.setAttribute("x2", to.x);
+  line.setAttribute("y2", to.y);
+  if (arrow) line.setAttribute("marker-end", "url(#arrow)");
+  $("lineLayer").appendChild(line);
+}
+
+function selectPlace(id) {
+  clearLines();
+
+  const p = places.find(item => item.id === id);
+  if (!p) return;
+
+  const selected = document.querySelector(`[data-id="${id}"]`);
+  if (selected) selected.classList.add("active");
+
+  p.related.forEach(rid => {
+    const rp = places.find(item => item.id === rid);
+    if (rp) {
+      drawLine(p, rp);
+      const relEl = document.querySelector(`[data-id="${rid}"]`);
+      if (relEl) relEl.classList.add("active");
+    }
+  });
+
+  $("placeInfo").innerHTML = `
+    <span class="place-type">${p.type}</span>
+    <h3>${p.name}</h3>
+    <p><strong>地点介绍：</strong>${p.desc}</p>
+    <p><strong>相关故事：</strong>${p.story}</p>
+    <p><strong>关联地点：</strong></p>
+    <div class="related-list">
+      ${p.related.map(rid => {
+        const rp = places.find(item => item.id === rid);
+        return rp ? `<span class="tag">${rp.name}</span>` : "";
+      }).join("")}
+    </div>
+
+    <div class="route-box">
+      <h4>文创转化方向</h4>
+      <div class="route-step">可提取该地点的文化故事、建筑纹样、作物元素或地方符号。</div>
+      <div class="route-step">适合转化为明信片、书签、徽章、帆布包、路线手账等文创产品。</div>
+      <div class="route-step">也可作为NFC/二维码互动页面内容，连接实体文创与数字地图。</div>
+    </div>
+  `;
+}
+
+function filterPoints(type, btn) {
+  clearLines();
+  setActiveButton(".map-toolbar", btn);
+
+  document.querySelectorAll(".map-point").forEach(el => {
+    const id = el.getAttribute("data-id");
+    const p = places.find(item => item.id === id);
+    el.style.display = p.type === type ? "" : "none";
+  });
+
+  $("placeInfo").innerHTML = `
+    <span class="place-type">${type}</span>
+    <h3>${type}点位筛选</h3>
+    <p>当前已筛选出地图中的“${type}”相关点位。你可以点击地图上的可见点位，查看对应文化故事和关联地点。</p>
+    <div class="route-box">
+      <h4>筛选结果</h4>
+      ${places.filter(p => p.type === type).map(p => `<div class="route-step">${p.name}：${p.desc}</div>`).join("")}
+    </div>
+  `;
+}
+
+function resetMap(btn) {
+  clearLines();
+  setActiveButton(".map-toolbar", btn);
+
+  $("placeInfo").innerHTML = `
+    <span class="place-type">全部点位</span>
+    <h3>山西农业与历史文化点位总览</h3>
+    <p>地图已显示全部农业、历史和非遗点位。点击任意地点，可查看相关故事、文化内涵和关联地点连线。</p>
+    <div class="route-box">
+      <h4>当前点位数量</h4>
+      <div class="route-step">农业文化点位：${places.filter(p => p.type === "农业文化").length} 个</div>
+      <div class="route-step">历史文化点位：${places.filter(p => p.type === "历史文化").length} 个</div>
+      <div class="route-step">非遗民俗点位：${places.filter(p => p.type === "非遗民俗").length} 个</div>
+    </div>
+  `;
+}
+
+function showRoute(routeId, btn) {
+  clearLines();
+  setActiveButton(".map-toolbar", btn);
+
+  const route = routes[routeId];
+  const routePlaces = route.ids.map(id => places.find(p => p.id === id)).filter(Boolean);
+
+  for (let i = 0; i < routePlaces.length - 1; i++) {
+    drawLine(routePlaces[i], routePlaces[i + 1], true);
+  }
+
+  route.ids.forEach(id => {
+    const el = document.querySelector(`[data-id="${id}"]`);
+    if (el) el.classList.add("active");
+  });
+
+  $("placeInfo").innerHTML = `
+    <span class="place-type">路线推荐</span>
+    <h3>${route.name}</h3>
+    <p><strong>路线主题：</strong>${route.theme}</p>
+    <p>该路线基于山西重要农业与历史文化地点展开，适合校园研学、文旅讲解和文创产品系列化开发。</p>
+    <div class="route-box">
+      <h4>路线节点</h4>
+      ${routePlaces.map((p, index) => `<div class="route-step">${index + 1}. ${p.name} —— ${p.desc}</div>`).join("")}
+    </div>
+  `;
+}
+
+function renderProducts(filter = "全部") {
+  const list = $("productList");
+
+  const filtered = filter === "全部"
+    ? products
+    : products.filter(p => p.category === filter);
+
+  list.innerHTML = filtered.map(p => `
+    <div class="product">
+      <div class="product-img">
+        ${p.icon === "image" ? `<img src="${muxiaoliImg}" alt="${p.name}">` : p.icon}
+      </div>
+
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <div class="product-desc">${p.desc}</div>
+
+        <div class="related-list">
+          ${p.tags.slice(0,2).map(t => `<span class="tag">${t}</span>`).join("")}
+        </div>
+
+        <div class="price">￥${p.price}</div>
+
+        <div class="product-actions">
+          <button class="btn btn-light" onclick="openProduct('${p.id}')">详情</button>
+          <button class="btn btn-primary" onclick="addToCart('${p.id}')">加入</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".product-toolbar .small-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.textContent.trim() === filter);
+  });
+}
+
+function openProduct(id) {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+
+  $("modalTitle").textContent = p.name;
+
+  $("modalBody").innerHTML = `
+    <div class="detail-layout">
+      <div class="detail-img">
+        ${p.icon === "image" ? `<img src="${muxiaoliImg}" alt="${p.name}">` : p.icon}
+      </div>
+
+      <div>
+        <div class="price">￥${p.price}</div>
+        <p>${p.desc}</p>
+
+        <label><strong>款式选择</strong></label>
+        <select class="select" id="styleSelect">
+          ${p.styles.map(s => `<option>${s}</option>`).join("")}
+        </select>
+
+        <button class="btn btn-primary" onclick="addToCart('${p.id}', document.getElementById('styleSelect').value)">加入购物车</button>
+        <button class="btn btn-light" onclick="askProduct('${p.name}')">让暮小犁介绍它</button>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h4>设计思路</h4>
+      <p>${p.idea}</p>
+    </div>
+
+    <div class="detail-section">
+      <h4>产品特点</h4>
+      <p>${p.feature}</p>
+    </div>
+
+    <div class="detail-section">
+      <h4>文化内涵</h4>
+      <p>${p.meaning}</p>
+    </div>
+
+    <div class="detail-section">
+      <h4>NFC/二维码互动说明</h4>
+      <p>该产品可绑定二维码或NFC标签，用户扫码或触碰后进入产品故事页、地图点位页或“暮小犁”AI问答入口。</p>
+    </div>
+  `;
+
+  $("modalMask").classList.add("open");
+}
+
+function addToCart(id, style = "") {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+
+  const key = style ? `${id}__${style}` : `${id}__默认款`;
+
+  if (!cart[key]) {
+    cart[key] = {
+      id,
+      name: p.name,
+      price: p.price,
+      style: style || "默认款",
+      qty: 0
+    };
+  }
+
+  cart[key].qty++;
+  renderCart();
+  showToast(`已加入购物车：${p.name}`);
+}
+
+function renderCart() {
+  const list = $("cartList");
+  const items = Object.entries(cart).filter(([key, item]) => item.qty > 0);
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty">购物车还是空的，去挑选一些山农文创吧。</div>`;
+  } else {
+    list.innerHTML = items.map(([key, item]) => `
+      <div class="cart-item">
+        <div class="cart-item-title">${item.name}</div>
+        <div style="font-size:13px;color:#6e766e;margin-bottom:6px;">款式：${item.style}</div>
+        <div class="cart-row">
+          <span>￥${item.price}</span>
+          <div class="qty">
+            <button onclick="changeQty('${key}', -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button onclick="changeQty('${key}', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const total = items.reduce((sum, [key, item]) => sum + item.price * item.qty, 0);
+  const count = items.reduce((sum, [key, item]) => sum + item.qty, 0);
+
+  $("cartTotal").textContent = `￥${total}`;
+  $("cartCountTop").textContent = count;
+}
+
+function changeQty(key, delta) {
+  if (!cart[key]) return;
+
+  cart[key].qty += delta;
+
+  if (cart[key].qty <= 0) {
+    delete cart[key];
+  }
+
+  renderCart();
+}
+
+function clearCart() {
+  cart = {};
+  renderCart();
+  showToast("购物车已清空");
+}
+
+function checkoutDemo() {
+  const count = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+
+  if (count === 0) {
+    alert("购物车为空，请先添加商品。");
+    return;
+  }
+
+  alert("这是展示版商城，暂不接入真实支付。后续可扩展订单系统、后台管理和微信/支付宝支付。");
+}
+
+function openInteraction(type) {
+  if (type === "badge") {
+    $("modalTitle").textContent = "NFC麦穗校徽徽章互动页";
+
+    $("modalBody").innerHTML = `
+      <div class="detail-layout">
+        <div class="detail-img">🏅</div>
+        <div>
+          <h3 style="color:var(--deep-green)">麦穗校徽NFC徽章</h3>
+          <p>这是实体文创产品扫码或触碰NFC后的展示页面。</p>
+          <p><strong>互动内容：</strong>产品故事、校徽寓意、麦穗文化、山农精神和AI问答入口。</p>
+          <button class="btn btn-primary" onclick="openChat(); closeModal();">让暮小犁讲故事</button>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>产品故事</h4>
+        <p>徽章以山西农业大学校徽为中心，融合麦穗和土壤纹理，象征山农学子扎根土地、服务农业、面向未来。NFC技术让实体徽章成为打开数字文化内容的入口。</p>
+      </div>
+    `;
+  } else {
+    $("modalTitle").textContent = "二维码农耕路线明信片互动页";
+
+    $("modalBody").innerHTML = `
+      <div class="detail-layout">
+        <div class="detail-img">✉️</div>
+        <div>
+          <h3 style="color:var(--deep-green)">山西农耕文化探索路线</h3>
+          <p>扫码后进入数字地图中的农耕路线，让明信片从纪念品变成可交互的文化入口。</p>
+          <button class="btn btn-primary" onclick="closeModal(); location.hash='#map'; setTimeout(()=>showRoute('farming'),300);">查看农耕路线</button>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>路线内容</h4>
+        <p>山西农业大学 → 黄河农耕文明博物馆 → 太谷区 → 忻州杂粮产区 → 运城盐湖。</p>
+      </div>
+    `;
+  }
+
+  $("modalMask").classList.add("open");
+}
+
+function closeModal() {
+  $("modalMask").classList.remove("open");
+}
+
+function openChat() {
+  $("chatBox").classList.add("open");
+}
+
+function closeChat() {
+  $("chatBox").classList.remove("open");
+}
+
+let chatHistory = [];
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, function(match) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[match];
+  });
+}
+
+function addMsg(text, type) {
+  const body = $("chatBody");
+  const div = document.createElement("div");
+  div.className = `msg ${type}`;
+
+  div.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
+
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+async function sendChat() {
+  const input = $("chatInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMsg(text, "user");
+  input.value = "";
+
+  const loadingId = "loading-" + Date.now();
+  const body = $("chatBody");
+  const loadingDiv = document.createElement("div");
+
+  loadingDiv.className = "msg bot";
+  loadingDiv.id = loadingId;
+  loadingDiv.textContent = "暮小犁正在思考中……🌱";
+
+  body.appendChild(loadingDiv);
+  body.scrollTop = body.scrollHeight;
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        history: chatHistory
+      })
+    });
+
+    const data = await response.json();
+
+    const loadingEl = document.getElementById(loadingId);
+    if (loadingEl) loadingEl.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "请求失败");
+    }
+
+    const reply = data.reply || "暮小犁暂时没有回答内容。";
+
+    addMsg(reply, "bot");
+
+    chatHistory.push({
+      role: "user",
+      content: text
+    });
+
+    chatHistory.push({
+      role: "assistant",
+      content: reply
+    });
+
+    if (chatHistory.length > 20) {
+      chatHistory = chatHistory.slice(-20);
+    }
+  } catch (err) {
+    const loadingEl = document.getElementById(loadingId);
+    if (loadingEl) loadingEl.remove();
+
+    console.error(err);
+
+    // DeepSeek 请求失败时，自动用原来的本地回答兜底
+    addMsg(getBotReply(text), "bot");
+  }
+}
+
+function askQuick(text) {
+  $("chatInput").value = text;
+  sendChat();
+}
+
+function askProduct(name) {
+  closeModal();
+  openChat();
+  askQuick(`介绍${name}`);
+}
+
+function getBotReply(raw) {
+  const q = raw.toLowerCase();
+
+  if (q.includes("你是谁") || q.includes("名字") || q.includes("暮小犁") || q.includes("土宝宝")) {
+    return `
+      我是暮小犁🌾，也叫“土宝宝”。我从土地里钻出来，头顶一颗小嫩芽，
+      性格憨萌、勤劳、积极阳光。我的名字来自农耕文化中的“犁”，寓意耕耘文化、播种创意。
+      我会陪你了解山西农耕文化、山农文创产品和数字地图。
+    `;
+  }
+
+  if (q.includes("地图") || q.includes("点位") || q.includes("怎么用")) {
+    return "你可以点击导航栏的“数字地图”，进入山西示意地图。点击地图点位可以查看地点故事；点击“农耕路线”“历史路线”等按钮，可以查看推荐路线和地点连线。";
+  }
+
+  if (q.includes("商城") || q.includes("购物车") || q.includes("购买") || q.includes("下单")) {
+    return "商城展示了文创产品的图片、名称、价格、设计思路和文化内涵。点击“加入”可加入购物车，购物车支持数量加减和总价统计。当前为展示版，暂不接入真实支付。";
+  }
+
+  if (q.includes("推荐") || q.includes("产品")) {
+    return "我推荐你看看“麦穗校训帆布包”“NFC麦穗校徽徽章”和“暮小犁AI导览纪念卡”。帆布包适合日常通勤，NFC徽章和导览卡适合做项目展示。";
+  }
+
+  if (q.includes("帆布包") || q.includes("麦穗校训")) {
+    return "麦穗校训帆布包以山西农业大学校训和麦穗纹样为核心。麦穗象征丰收与希望，校训体现山农学子勤奋求实、团结进取的精神。";
+  }
+
+  if (q.includes("徽章") || q.includes("nfc")) {
+    return "NFC麦穗校徽徽章是一款科技互动文创。用户触碰徽章后，可进入产品故事页、山农文化介绍页或暮小犁AI问答入口，实现实体产品与数字内容联动。";
+  }
+
+  if (q.includes("明信片") || q.includes("二维码")) {
+    return "二维码农耕路线明信片可以将实体明信片和数字地图连接起来。扫码后可查看山西农耕文化探索路线，例如山西农业大学、黄河农耕文明博物馆、太谷区、忻州杂粮产区和运城盐湖。";
+  }
+
+  if (q.includes("山西农业大学") || q.includes("山农")) {
+    return "山西农业大学是本项目的文化原点。项目提取校训、校徽、实验田、校园建筑、农业科研和农耕文化活动等元素，转化为年轻态文创产品和数字互动内容。";
+  }
+
+  if (q.includes("平遥")) {
+    return "平遥古城是山西历史文化的重要代表，也是晋商文化的重要地标。它的古城格局、票号文化、建筑纹样都可以转化为明信片、书签、礼盒包装等文创元素。";
+  }
+
+  if (q.includes("晋祠")) {
+    return "晋祠代表山西古建、水文化和历史文化，其建筑、雕塑、古树等元素适合转化为导览卡、书签和古建纹样文创。";
+  }
+
+  if (q.includes("云冈")) {
+    return "云冈石窟是世界文化遗产，具有极高的艺术价值。其造像线条、装饰纹样和历史内涵可用于高端文创设计和山西历史文化路线展示。";
+  }
+
+  if (q.includes("五台山")) {
+    return "五台山是山西重要历史文化地标，可纳入历史文化经典路线，与云冈石窟、晋祠、平遥古城等点位形成山西文化展示链条。";
+  }
+
+  if (q.includes("路线") || q.includes("旅游")) {
+    return "平台内置三条展示路线：①山西农耕文化探索路线；②山西历史文化经典路线；③晋中文化研学路线。你可以在地图上点击对应按钮查看路线连线。";
+  }
+
+  if (q.includes("文化元素") || q.includes("设计灵感")) {
+    return "项目文化元素主要包括山西农业大学校训、校徽、实验田、麦穗、黄河农耕文明、晋商文化、山西古建、非遗民俗和现代农业科技等。";
+  }
+
+  if (q.includes("非遗") || q.includes("黎侯虎")) {
+    return "山西非遗元素可以增强文创产品的地域辨识度。例如黎侯虎可与校园IP结合，开发钥匙扣、手机壳、贴纸、徽章和礼盒包装等年轻化产品。";
+  }
+
+  if (q.includes("价格") || q.includes("多少钱")) {
+    return "当前展示版产品价格区间大致为16元至59元，例如种子标本书签16元、麦穗校训帆布包39元、耕读山农主题T恤59元。";
+  }
+
+  if (q.includes("你好") || q.includes("hello") || q.includes("hi")) {
+    return "你好呀🌾！欢迎来到山农数字文创平台。我是暮小犁，你可以问我地图怎么用、有哪些文创产品，或者让我介绍山西农业和历史文化。";
+  }
+
+  return "这个问题我暂时还没有完全学会。你可以问我：数字地图怎么用、推荐文创产品、介绍山西农业大学、NFC徽章有什么用、购物车怎么使用等。";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-muxiaoli]").forEach(img => {
+    img.src = muxiaoliImg;
+  });
+
+  initMap();
+  renderProducts();
+  renderCart();
+
+  $("modalMask").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+  });
+});
+</script>
+
+</body>
+</html>
